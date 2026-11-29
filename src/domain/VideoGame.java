@@ -9,7 +9,6 @@ public abstract class VideoGame implements Serializable {
     private int releaseYear;
     private float basePrice;
     private boolean activate;
-
     private Platform platform;
     private Gender gender;
 
@@ -26,6 +25,7 @@ public abstract class VideoGame implements Serializable {
         setActivate(activate);
 
     }
+    
 
     // getters y setters
     public Platform getPlatform() {

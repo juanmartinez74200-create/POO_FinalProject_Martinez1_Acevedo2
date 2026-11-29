@@ -7,7 +7,8 @@ public class StoreStorage {
     public static void save(Store store, String filename) {
         try (ObjectOutputStream ObjectOutputStream = new ObjectOutputStream(new FileOutputStream(filename))) {
             ObjectOutputStream.writeObject(store);
-            System.out.println("Store data saved successfully");
+            System.out.println( "");
+            System.out.println("Datos guardados correctamente");
         } catch (Exception e) {
             System.err.println("Error saving store data :" + e.getMessage());
         }

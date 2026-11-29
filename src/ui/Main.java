@@ -9,6 +9,7 @@ public class Main {
     private static Store store = new Store(0, "The GamingZone");
 
     public static void main(String[] args) {
+        storeLoad();
         int option;
         do {
             showMenu();
@@ -37,12 +38,11 @@ public class Main {
                 case 20 -> searchPlatform();
                 case 21 -> modifyPlatform();
                 case 22 -> deletePlatform();
-                case 23 -> storeSave();
-                case 24 -> storeLoad();
-                case 25 -> Console.writeLine("Exiting system...");
+                case 23 -> Console.writeLine("Exiting system...");
                 default -> Console.writeLine("invalid option. Try again ");
             }
-        } while (option != 25);
+            storeSave();
+        } while (option != 23);
     }
 
     private static void showMenu() {
@@ -70,9 +70,7 @@ public class Main {
         Console.writeLine("20. Buscar plataforma");
         Console.writeLine("21. Modificar plataforma");
         Console.writeLine("22. Eliminar plataforma");
-        Console.writeLine("23. Guardar");
-        Console.writeLine("24. Cargar ");
-        Console.writeLine("25. Salir");
+        Console.writeLine("23. Salir");
         Console.writeLine("========================");
     }
 
@@ -84,6 +82,7 @@ public class Main {
         Store load = StoreStorage.load(FILE_NAME);
         if (load != null) {
             store = load;
+            Console.writeLine("=============================");
             Console.writeLine("Datos Cargados Correctamente");
         }
     }
@@ -102,7 +101,8 @@ public class Main {
             case 1 -> registerPhysicalVideoGame();
             case 2 -> registerDigitalVideoGame();
             default -> Console.writeLine("Opcion invalida");
-        }
+        }   
+        
     }
 
     private static void registerPhysicalVideoGame() {
@@ -358,12 +358,8 @@ public class Main {
             }
         }
 
-        condition = Console.readLine("Ingrese la nueva condición (NEW o USED) : ");
-        if (activate) {
-
-        } else {
-
-        }
+        condition = Console.readLine("Ingrese la nueva condición (NEW o USED) : ");//representa el String
+     
         store.modifyPhysicalVideoGame(id, title, developer, releaseYear, basePrice,
                 platform, gender, activate, stock, condition);
     }
@@ -404,6 +400,7 @@ public class Main {
             releaseYear = Integer.parseInt(releaseYearN);
             videoGame.setReleaseYear(releaseYear);
         }
+
         String basePriceN = "";
         basePriceN = Console.readLine("Ingrese el nuevo precio base del videojuego");
         if (basePriceN.isEmpty()) {
@@ -412,6 +409,7 @@ public class Main {
             basePrice = Float.parseFloat(basePriceN);
             videoGame.setBasePrice(basePrice);
         }
+
         showPlatforms();
         String platformIdN = "";
         platformIdN = Console.readLine("Ingrese el ID de la nueva plataforma : ");
@@ -444,6 +442,7 @@ public class Main {
             activate = Boolean.parseBoolean(activateN);
             videoGame.setActivate(activate);
         }
+
         String downloadSizeN = "";
         downloadSizeN = Console.readLine("Ingrese el nuevo tamaño de descarga : ");
         if (videoGame instanceof DigitalGame digital) {
@@ -454,8 +453,8 @@ public class Main {
                 digital.setDownloadSize(downloadSize);
             }
         }
-        String availableLicensesN = "";
 
+        String availableLicensesN = "";
         availableLicensesN = Console.readLine("Ingrese la nueva cantidad de licencias : ");
         if (videoGame instanceof DigitalGame digital) {
             if (availableLicensesN.isEmpty()) {

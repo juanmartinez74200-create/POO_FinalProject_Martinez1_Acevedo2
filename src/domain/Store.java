@@ -124,7 +124,10 @@ public class Store implements Serializable {
                 videoGamePhy.setGender(gender);
                 videoGamePhy.setStock(stock);
                 videoGamePhy.setActivate(activate);
-                videoGamePhy.setCondition(PhysicalGame.Condition.valueOf(condition.toUpperCase()));
+                if (condition!=null && !condition.isEmpty()) {
+                    videoGamePhy.setCondition(PhysicalGame.Condition.valueOf(condition.toUpperCase()));
+                }
+                
             }else{
                 throw new IllegalArgumentException("El videojuego no es Fisico");
             }
