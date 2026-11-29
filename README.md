@@ -239,21 +239,22 @@ classDiagram
         -List <Receipt> receipts;
         -List <Employee> employees;
         -List <Customer> customers;
-        -List <Category> categories;
         -List <VideoGame> videoGames;
         -List <Gender> gendes;
         -List <Platform> platforms;
-        -VideoGame videoGame;
-        -Employee employee;
-        -Sale sale;
-        -Customer customer;
-        -Receipt receipt;
-        -Gender gender;
-        -Platform platform;
 
-        +registerVideoGame () void;
+        +listVideoGames () List<VideoGame>;
+        +listReceipts () List<Receipt>;
+        +listEmployees () List<Employee>;
+        +listGenders () List<Gender>; 
+        +listPlatforms () List<platform>; 
+        +listSales () List<Sales>; 
+        +listCustomers () List<Customer>; 
+        +registerPhysicalVideogame () void;
+        +registerDigitalVideoGame () void;
         +searchVideoGame () VideoGame;
-        +modifyVideoGame () void;
+        +modifyPhysicalVideoGame () void;
+        +modifyDigitalVideoGame () void;
         +deleteVideoGame () void;
         +registerEmployee () void;
         +searchEmployee () Employee;
@@ -265,9 +266,9 @@ classDiagram
         +searchCustomer () Customer;
         +modifyCustomer () void;
         +deleteCustomer () void;
-        +registerReceipt () void
+        +registerReceipt () void;
         +searchReceipt () Receipt;
-        +registerGende () void;
+        +registerGender () void;
         +searchGender () Gender;
         +registerPlatform () void;
         +searchPlatform () Platform;
@@ -284,9 +285,8 @@ classDiagram
         -boolean activate;
         -Plataform plataform;
 
-        +calculateSellingPrice () float*
-        +calculateBasePrice () int
-        +gameFormat () String*       
+        +calculateSellingPrice () float;
+        +calculateBasePrice () int; 
         }
 
   class Gender{
@@ -297,16 +297,12 @@ classDiagram
         -final int platformId;
         -String name;
         -float price;
-}
+      }
   class Person{
         -int id;
         -String name;
-}
-  class Category{
-        -int categoryId;
-        -String description;
-        -TipeGender tipeGender;
-        }
+      }
+
   class Sale{
         -int saleId;
         -int amount;
@@ -341,7 +337,6 @@ classDiagram
         }
 
   Store "1" --> "0..*" VideoGame 
-  Store "1" --> "0..*" Category
   Store "1" --> "0..*" Sale
   Store "1" --> "0..*" Employee
   Store "1" --> "0..*" Customer
@@ -356,10 +351,6 @@ classDiagram
   VideoGame "1" --> "0..*" Sale
   VideoGame "1" --> "1" Gender
   VideoGame "1" --> "0..*" Platform
-
-  Category "1" --> "0..*" DigitalGame
-  Category "1" --> "0..*" PhysicalGame
-  Category "1" --> "0..*" Sale
 
   Person <|-- Employee
   Person <|-- Customer
