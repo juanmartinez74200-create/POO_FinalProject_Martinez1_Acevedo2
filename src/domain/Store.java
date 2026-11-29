@@ -210,11 +210,14 @@ public class Store implements Serializable {
 
     // CRUD parcial de class Sale
 
-    public void registerSale(int saleId, int amount, Employee employee, Customer customer, VideoGame videoGame) {
-        Sale sale = searchSale(saleId);
+    public void registerSale(Sale sale) {
+        
         if (sale == null) {
-            sales.add(new Sale(saleId, employee, customer));
-        } else {
+            throw new IllegalArgumentException("debe seleccionar una venta");
+        } 
+        if (searchSale(sale.getSaleId())==null) {
+            sales.add(sale);
+        }else {
             throw new IllegalArgumentException("la venta ya esta registrada");
         }
     }

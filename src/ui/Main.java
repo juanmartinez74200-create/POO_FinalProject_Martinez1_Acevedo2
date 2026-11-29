@@ -540,7 +540,7 @@ public class Main {
         int employeeId = 0;
         int customerId = 0;
         Customer customer = null;
-        VideoGame videoGame = null;
+       
         int videoGameId = 0;
 
         saleId = Integer.parseInt(Console.readLine("Ingrese el id de la venta : "));
@@ -567,21 +567,22 @@ public class Main {
         Sale sale = new Sale(saleId, employee, customer);
 
         do {
-            Console.writeLine(" 1. Agregar un Videojuego");
+            Console.writeLine("1. Agregar un Videojuego");
             Console.writeLine("2. Quitar un Videojuego");
             Console.writeLine("3. Finalizar venta");
             Console.writeLine("0 cancelar venta");
-            option = Integer.parseInt(Console.readLine("Ingrese la cantidad : "));
+            option = Integer.parseInt(Console.readLine("seleccione una opcion : "));
             switch (option) {
                 case 1 -> {
                     showVideoGames();
                     videoGameId = Integer.parseInt(Console.readLine("Ingrese el Id del videojuego"));
-                    VideoGame game = store.searchVideoGame(videoGameId);
-                    if (game == null) {
+                     VideoGame videoGame = store.searchVideoGame(videoGameId);
+                    if (videoGame == null) {
                         Console.writeLine("El vidoejuego con ese id no existe");
                     } else if (sale.searchGame(videoGameId) != null) {
                         Console.writeLine("El videojuego ya esta en la venta");
                     } else {
+                        amount=Integer.parseInt(Console.readLine("ingrese la cantidad"));
                         sale.addVideoGame(videoGame, amount);
                         Console.writeLine("Videojuego Agregado");
                     }
@@ -607,8 +608,11 @@ public class Main {
             }
         } while (option != 3 && option != 0);
 
-        store.registerSale(saleId, amount, employee, customer, videoGame);
-        Console.writeLine("Venta registrada correctamente");
+        if (option == 3) {
+            store.registerSale(sale);
+            Console.writeLine("venta realizada correctamente");
+        }
+       
     }
 
     private static void searchSale() {
