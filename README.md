@@ -91,6 +91,7 @@ Además de estas funciones tambien se va a permitir guardar la información de l
 3.Organización del proyecto 
 
 El proyecto será organizado en los siguientes paquetes: 
+
 • domain --> Contiene las clases dominantes y la lógica de gestión de la tienda, alli estaran las siguientes clases:
     Person, Employee, Customer, VideoGame, PhysicalGame, DigitalGame, Platform, Gender, Sale, Receipt, Store
     
