@@ -32,32 +32,59 @@ Ademas el sistema permite guardar y recuperar la informacion de la tienda median
 • Diferenciar los videojuegos fisicos nuevos y usados
 
    EMPLEADOS
+   
 • Registrar empleados
+
 • Buscar empleados
+
 • Modificar empleados
+
 • Eliminar empleados
+
    CLIENTES
+   
 • Registrar clientes
+
 • Buscar clientes
+
 • Modificar clientes
+
 • Eliminar clientes
+
    VENTAS
+   
 • Registrar ventas asociadas a un empleado, un cliente y un videojuego
+
 • Buscar ventas por identificador
+
 • Calcular el total de una venta segun la cantidad y el precio de venta del videojuego
+
    RECIBOS
+
 • Registrar recibos asociados a una venta
+
 • Buscar recibos por identificador
+
 • Consultar el total de la venta asociada
+
    GENEROS
+
 • Registrar generos
+
 • Buscar generos
+
 • Definir porcentajes de recargo asociado a los generos.
+
    PLATAFORMAS
+
 • Registrar plataformas
-• Buscar platafromas
+
+• Buscar plataformas
+
 • Modificar plataformas
+
 • Definir porcentaje de recargo asociado a las plataformas
+
 
 Además de estas funciones tambien se va a permitir guardar la información de la tienda en un archivo, cargar la información previamente almacenada y utilizar la serialización de objetos para conservar los datos. 
 
