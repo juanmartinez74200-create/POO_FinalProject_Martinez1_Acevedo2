@@ -244,6 +244,7 @@ public class Main {
             Console.writeLine("El peso del Videojuego : " + digital.getDownloadSize());
             Console.writeLine("La cantidad de licencias disponibles : " + digital.getAvailableLicenses());
         }
+        Console.writeLine("Esta activado : " + videoGame.getActivate());
     }
 
     private static void modifyVideoGame() {
@@ -278,26 +279,41 @@ public class Main {
         boolean activate = false;
         int stock = 0;
         String condition = "";
-        VideoGame videoGame=store.searchVideoGame(id);
-        //Cuando quiero modificar algo en especifico y no todo el juego hago esto
+        VideoGame videoGame = store.searchVideoGame(id);
+        // Cuando quiero modificar algo en especifico y no todo el juego hago esto
 
         title = Console.readLine("Ingrese el nuevo título : ");
         if (title.isEmpty()) {
-            title=videoGame.getTitle();
-        }else{
+            title = videoGame.getTitle();
+        } else {
             videoGame.setTitle(title);
         }
-        
+
         developer = Console.readLine("Ingrese el nuevo desarrollador : ");
 
-        if(developer.isEmpty()){
-            developer=videoGame.getDeveloper();
-        }else{
+        if (developer.isEmpty()) {
+            developer = videoGame.getDeveloper();
+        } else {
             videoGame.setDeveloper(developer);
         }
 
-        releaseYear = Integer.parseInt(Console.readLine("Ingrese el nuevo año de lanzamiento : "));
-        basePrice = Float.parseFloat(Console.readLine("Ingrese el nuevo precio base : "));
+        String releaseYearN = "";
+        releaseYearN = Console.readLine("ingrese el nuevo año de lanzamiento del videojuego ");
+        if (releaseYearN.isEmpty()) {
+            releaseYear = videoGame.getReleaseYear();
+        } else {
+            releaseYear = Integer.parseInt(releaseYearN);
+            videoGame.setReleaseYear(releaseYear);
+        }
+
+        String basePriceN = "";
+        basePriceN = Console.readLine("Ingrese el nuevo precio base del videojuego");
+        if (basePriceN.isEmpty()) {
+            basePrice = videoGame.getBasePrice();
+        } else {
+            basePrice = Float.parseFloat(basePriceN);
+            videoGame.setBasePrice(basePrice);
+        }
 
         showPlatforms();
         do {
@@ -318,7 +334,17 @@ public class Main {
         } while (gender == null);
 
         activate = Boolean.parseBoolean(Console.readLine("¿El videojuego está activo? (true/false) : "));
-        stock = Integer.parseInt(Console.readLine("Ingrese el nuevo stock : "));
+        String stockN = "";
+        stockN = Console.readLine("Ingrese el nuevo stock : ");
+        if (videoGame instanceof PhysicalGame physical) {
+            if (stockN.isEmpty()) {
+                stock = physical.getStock();
+            } else {
+                stock = Integer.parseInt(stockN);
+                physical.setStock(stock);
+            }
+        }
+
         condition = Console.readLine("Ingrese la nueva condición (NEW o USED) : ");
         store.modifyPhysicalVideoGame(id, title, developer, releaseYear, basePrice,
                 platform, gender, activate, stock, condition);
@@ -336,13 +362,37 @@ public class Main {
         boolean activate = false;
         float downloadSize = 0;
         int availableLicenses = 0;
-
+        VideoGame videoGame = store.searchVideoGame(id);
         title = Console.readLine("Ingrese el nuevo título : ");
+        if (title.isEmpty()) {
+            title = videoGame.getTitle();
+        } else {
+            videoGame.setTitle(title);
+        }
 
         developer = Console.readLine("Ingrese el nuevo desarrollador : ");
-        releaseYear = Integer.parseInt(Console.readLine("Ingrese el nuevo año de lanzamiento : "));
-        basePrice = Float.parseFloat(Console.readLine("Ingrese el nuevo precio base : "));
+        if (developer.isEmpty()) {
+            developer = videoGame.getDeveloper();
+        } else {
+            videoGame.setDeveloper(developer);
+        }
 
+        String releaseYearN = "";
+        releaseYearN = Console.readLine("Ingrese el nuevo año de lanzamiento : ");
+        if (releaseYearN.isEmpty()) {
+            releaseYear = videoGame.getReleaseYear();
+        } else {
+            releaseYear = Integer.parseInt(releaseYearN);
+            videoGame.setReleaseYear(releaseYear);
+        }
+        String basePriceN = "";
+        basePriceN = Console.readLine("Ingrese el nuevo precio base del videojuego");
+        if (basePriceN.isEmpty()) {
+            basePrice = videoGame.getBasePrice();
+        } else {
+            basePrice = Float.parseFloat(basePriceN);
+            videoGame.setBasePrice(basePrice);
+        }
         showPlatforms();
         do {
             platformId = Integer.parseInt(Console.readLine("Ingrese el id de la plataforma : "));
@@ -362,8 +412,28 @@ public class Main {
         } while (gender == null);
 
         activate = Boolean.parseBoolean(Console.readLine("¿El videojuego está activo? (true/false) : "));
-        downloadSize = Float.parseFloat(Console.readLine("Ingrese el nuevo tamaño de descarga : "));
-        availableLicenses = Integer.parseInt(Console.readLine("Ingrese la nueva cantidad de licencias : "));
+        String downloadSizeN = "";
+        downloadSizeN = Console.readLine("Ingrese el nuevo tamaño de descarga : ");
+        if (videoGame instanceof DigitalGame digital) {
+            if (downloadSizeN.isEmpty()) {
+                downloadSize = digital.getDownloadSize();
+            } else {
+                downloadSize = Float.parseFloat(downloadSizeN);
+                digital.setDownloadSize(downloadSize);
+            }
+        }
+        String availableLicensesN = "";
+
+        availableLicensesN = Console.readLine("Ingrese la nueva cantidad de licencias : ");
+        if (videoGame instanceof DigitalGame digital) {
+            if (availableLicensesN.isEmpty()) {
+                availableLicenses = digital.getAvailableLicenses();
+            } else {
+                availableLicenses = Integer.parseInt(availableLicensesN);
+                digital.setAvailableLicenses(availableLicenses);
+            }
+        }
+
         store.modifyDigitalVideoGame(id, title, developer, releaseYear, basePrice,
                 platform, gender, activate, downloadSize, availableLicenses);
     }
@@ -407,10 +477,16 @@ public class Main {
     private static void modifyEmployee() {
         int id = 0;
         String name = "";
-
+        Employee employee = store.searchEmployee(id);
         showEmployees();
         id = Integer.parseInt(Console.readLine("ingrese el id del empleado que desea modificar"));
         name = Console.readLine("Ingrese el nuevo nombre");
+        if (name.isEmpty()) {
+            name = employee.getName();
+        } else {
+            employee.setName(name);
+        }
+
         store.modifyEmployee(id, name);
     }
 
@@ -503,6 +579,7 @@ public class Main {
         name = Console.readLine("Ingrese el nombre del cliente : ");
         phoneNumber = Console.readLine("ingrese el numero de telefono de el cliente");
         email = Console.readLine("Ingrese el email de el cliente");
+
         store.registerCustomer(id, name, phoneNumber, email);
 
     }
@@ -532,12 +609,27 @@ public class Main {
         String name = "";
         String phoneNumber = "";
         String email = "";
-
+        Customer customer = store.searchCustomer(id);
         showCustomers();
         id = Integer.parseInt(Console.readLine("ingrese el id del cliente que desea modificar"));
         name = Console.readLine("Ingrese el nuevo nombre");
+        if (name.isEmpty()) {
+            name = customer.getName();
+        } else {
+            customer.setName(name);
+        }
         phoneNumber = Console.readLine("ingrese el nuevo numero de telefono");
+        if (phoneNumber.isEmpty()) {
+            phoneNumber = customer.getPhoneNumber();
+        } else {
+            customer.setPhoneNumber(phoneNumber);
+        }
         email = Console.readLine("ingrese el email");
+        if (email.isEmpty()) {
+            email = customer.getEmail();
+        } else {
+            customer.setEmail(email);
+        }
 
         store.modifyCustomer(id, name, phoneNumber, email);
     }
@@ -666,11 +758,24 @@ public class Main {
         int id = 0;
         String name = "";
         float surchargePercentage = 0;
-
+        Platform platform = store.searchPlatform(id);
         showPlatforms();
         id = Integer.parseInt(Console.readLine("ingrese el id de la plataforma que desea modificar"));
         name = Console.readLine("Ingrese el nuevo nombre");
-        surchargePercentage = Float.parseFloat(Console.readLine("Ingrese el nuevo porcentaje"));
+        if (name.isEmpty()) {
+            name=platform.getName();
+        } else {
+            platform.setName(name);
+        }
+        String surchargePercentageN="";
+        surchargePercentageN = Console.readLine("Ingrese el nuevo porcentaje");
+        if (surchargePercentageN.isEmpty()) {
+            surchargePercentage=platform.getSurchargePercentage();
+        } else {
+            surchargePercentage=Float.parseFloat(surchargePercentageN);
+            platform.setSurchargePercentage(surchargePercentage);
+        }
+        
         store.modifyPlatform(id, name, surchargePercentage);
     }
 
