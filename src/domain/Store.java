@@ -213,7 +213,7 @@ public class Store implements Serializable {
     public void registerSale(int saleId, int amount, Employee employee, Customer customer, VideoGame videoGame) {
         Sale sale = searchSale(saleId);
         if (sale == null) {
-            sales.add(new Sale(saleId, amount, employee, customer, videoGame));
+            sales.add(new Sale(saleId, employee, customer));
         } else {
             throw new IllegalArgumentException("la venta ya esta registrada");
         }

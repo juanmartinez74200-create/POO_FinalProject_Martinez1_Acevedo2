@@ -564,7 +564,7 @@ public class Main {
 
         showVideoGames();
         int option;
-        Sale sale = new Sale(saleId, amount, employee, customer, videoGame);
+        Sale sale = new Sale(saleId, employee, customer);
 
         do {
             Console.writeLine(" 1. Agregar un Videojuego");
