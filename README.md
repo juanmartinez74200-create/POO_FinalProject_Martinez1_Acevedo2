@@ -158,19 +158,19 @@ Se utiliza para reutilizar atributos y comportamientos entre clases.
 
 •DigitalGame hereda de VideoGame.
 
-Polimorfismo
+POLIMORFISMO
 
 Se aplica mediante el método calculateSellingPrice(), definido de manera abstracta en VideoGame y sobrescrito en PhysicalGame y DigitalGame, permitiendo calcular el precio de venta según el tipo de videojuego.
 
-Relaciones entre clases
+RELACIONES ENTRE CLASES
 
 El sistema utiliza relaciones entre objetos para asociar videojuegos con plataformas y géneros, ventas con clientes, empleados y videojuegos, y recibos con ventas.
 
-Colecciones
+COLECCIONES
 
 La clase Store utiliza listas de tipo List implementadas mediante LinkedList para almacenar y administrar los registros de las diferentes entidades.
 
-Serialización
+SERIALIZACION
 
 Se implementa mediante ObjectOutputStream y ObjectInputStream, permitiendo almacenar y recuperar el objeto Store y su información asociada.
 
