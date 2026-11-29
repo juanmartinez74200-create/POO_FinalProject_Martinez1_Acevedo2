@@ -101,8 +101,8 @@ public class Main {
             case 1 -> registerPhysicalVideoGame();
             case 2 -> registerDigitalVideoGame();
             default -> Console.writeLine("Opcion invalida");
-        }   
-        
+        }
+
     }
 
     private static void registerPhysicalVideoGame() {
@@ -358,8 +358,8 @@ public class Main {
             }
         }
 
-        condition = Console.readLine("Ingrese la nueva condición (NEW o USED) : ");//representa el String
-     
+        condition = Console.readLine("Ingrese la nueva condición (NEW o USED) : ");// representa el String
+
         store.modifyPhysicalVideoGame(id, title, developer, releaseYear, basePrice,
                 platform, gender, activate, stock, condition);
     }
@@ -544,7 +544,6 @@ public class Main {
         int videoGameId = 0;
 
         saleId = Integer.parseInt(Console.readLine("Ingrese el id de la venta : "));
-        amount = Integer.parseInt(Console.readLine("Ingrese la cantidad : "));
 
         showEmployees();
         do {
@@ -554,7 +553,6 @@ public class Main {
                 Console.writeLine("El id del empleado no es valido");
             }
         } while (employee == null);
-
         showCustomers();
         do {
             customerId = Integer.parseInt(Console.readLine("Ingrese el id del cliente al que se le realiza la venta"));
@@ -565,13 +563,49 @@ public class Main {
         } while (customer == null);
 
         showVideoGames();
+        int option;
+        Sale sale = new Sale(saleId, amount, employee, customer, videoGame);
+
         do {
-            videoGameId = Integer.parseInt(Console.readLine("ingrese el id del videojuego"));
-            videoGame = store.searchVideoGame(videoGameId);
-            if (videoGame == null) {
-                Console.writeLine("El videojuego con ese id no existe");
+            Console.writeLine(" 1. Agregar un Videojuego");
+            Console.writeLine("2. Quitar un Videojuego");
+            Console.writeLine("3. Finalizar venta");
+            Console.writeLine("0 cancelar venta");
+            option = Integer.parseInt(Console.readLine("Ingrese la cantidad : "));
+            switch (option) {
+                case 1 -> {
+                    showVideoGames();
+                    videoGameId = Integer.parseInt(Console.readLine("Ingrese el Id del videojuego"));
+                    VideoGame game = store.searchVideoGame(videoGameId);
+                    if (game == null) {
+                        Console.writeLine("El vidoejuego con ese id no existe");
+                    } else if (sale.searchGame(videoGameId) != null) {
+                        Console.writeLine("El videojuego ya esta en la venta");
+                    } else {
+                        sale.addVideoGame(videoGame, amount);
+                        Console.writeLine("Videojuego Agregado");
+                    }
+                }
+                case 2 -> {
+                    videoGameId = Integer
+                            .parseInt(Console.readLine("Ingrese el id del videojuego que desea eliminar de la venta"));
+                    if (sale.searchGame(videoGameId) == null) {
+                        Console.writeLine("Ese videojuego no esta en la venta");
+                    } else {
+                        sale.deleteVideoGame(videoGameId);
+                        Console.writeLine("El videojuego se a quitado de la venta");
+                    }
+                }
+                case 3 -> {
+                    if (sale.getVideoGames().isEmpty()) {
+                        Console.writeLine("Debes agregar al menos un juego ");
+                        option = -1;
+                    }
+                }
+                case 0 -> Console.writeLine("venta cancelada");
+                default -> Console.writeLine("Opcion invalida");
             }
-        } while (videoGame == null);
+        } while (option != 3 && option != 0);
 
         store.registerSale(saleId, amount, employee, customer, videoGame);
         Console.writeLine("Venta registrada correctamente");
@@ -591,10 +625,18 @@ public class Main {
         } while (sale == null);
 
         Console.writeLine("Id de la venta : " + sale.getSaleId());
-        Console.writeLine("Cantidad : " + sale.getAmount());
         Console.writeLine("Empleado : " + sale.getEmployee().getName());
         Console.writeLine("Cliente : " + sale.getCustomer().getName());
-        Console.writeLine("Videojuego : " + sale.getVideoGame().getTitle());
+        Console.writeLine("Videojuegos");
+        for (int i = 0; i < sale.getVideoGames().size(); i++) {
+            VideoGame videoGame = sale.getVideoGames().get(i);
+            if (sale.getVideoGames().indexOf(videoGame) == i) {
+                int amount = sale.getAmountOf(videoGame.getId());
+                Console.writeLine(" Id : " + videoGame.getId() + " | " + " Titulo : " + videoGame.getTitle() + " | "
+                        + " Cantidad : " + amount + " | " + "Subtotal : "
+                        + (amount * videoGame.calculateSellingPrice()));
+            }
+        }
         Console.writeLine("Total : " + sale.totalPurchase());
 
     }
@@ -710,10 +752,23 @@ public class Main {
                 Console.writeLine("El comprobante seleccionado no existe");
             }
         } while (receipt == null);
-
+        Sale sale = receipt.getSale();
         Console.writeLine("id del recibo : " + receipt.getReceiptId());
         Console.writeLine("id de la venta : " + receipt.getSale().getSaleId());
-        Console.writeLine("total de la venta : " + receipt.getSale().totalPurchase());
+        for (int i = 0; i < sale.getVideoGames().size(); i++) {
+            VideoGame videoGame = sale.getVideoGames().get(i);
+
+            if (sale.getVideoGames().indexOf(videoGame) == i) {
+                int amount = sale.getAmountOf(videoGame.getId());
+                Console.writeLine("Id : " + videoGame.getId() + " | " + " Videojuego : "
+                        + videoGame.getTitle() + " | " + " Cantidad : " + amount
+                        + " | " + " valor unidad : " + videoGame.getBasePrice() + " | "
+                        + " Valor total : " + amount * videoGame.calculateSellingPrice());
+
+            }
+        }
+        Console.writeLine("Valor total de la venta : " + sale.totalPurchase());
+
     }
 
     // SECCION CLASE GENERO

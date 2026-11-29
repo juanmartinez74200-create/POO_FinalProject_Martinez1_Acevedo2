@@ -6,6 +6,7 @@ public class Person implements Serializable {
 
     private int id;
     private String name;
+        private static final long serialVersionUID = 1L;
 
     public Person(int id, String name) {
         setId(id);

@@ -11,6 +11,7 @@ public abstract class VideoGame implements Serializable {
     private boolean activate;
     private Platform platform;
     private Gender gender;
+    private static final long serialVersionUID = 1L;
 
     // constructor
     public VideoGame(int id, String title, String developer, int releaseYear, float basePrice, Platform platform,

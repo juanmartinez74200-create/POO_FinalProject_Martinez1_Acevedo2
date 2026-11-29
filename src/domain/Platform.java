@@ -6,6 +6,7 @@ public class Platform implements Serializable{
     private final int platformId;
     private String name;
     private float surchargePercentage;
+        private static final long serialVersionUID = 1L;
 
     public Platform(int platformId, String name, float surchargePercentage) {
         this.platformId = platformId;

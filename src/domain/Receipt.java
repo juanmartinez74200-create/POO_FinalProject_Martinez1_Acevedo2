@@ -5,6 +5,7 @@ import java.io.Serializable;
 public class Receipt implements Serializable{
     private int receiptId;
     private Sale sale;
+    private static final long serialVersionUID = 1L;
 
     public Receipt(int receiptId,Sale sale){
         setSale(sale);

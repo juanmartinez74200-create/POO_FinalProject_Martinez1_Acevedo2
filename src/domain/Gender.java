@@ -6,6 +6,7 @@ public class Gender implements Serializable{
     private final int genderId;
     private String name; 
     private float surchargePercentage;
+        private static final long serialVersionUID = 1L;
 
     public Gender (int genderId,String name,float surchargePercentage){
         this.genderId=genderId;

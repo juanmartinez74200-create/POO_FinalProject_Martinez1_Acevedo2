@@ -9,6 +9,7 @@ import java.io.Serializable;
 public class Store implements Serializable {
     private static String storeName;
     private int id;
+    private static final long serialVersionUID = 1L;
 
     // listas de la tienda
     private List<Sale> sales;
