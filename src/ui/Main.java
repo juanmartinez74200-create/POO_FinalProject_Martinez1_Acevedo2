@@ -290,7 +290,6 @@ public class Main {
         }
 
         developer = Console.readLine("Ingrese el nuevo desarrollador : ");
-
         if (developer.isEmpty()) {
             developer = videoGame.getDeveloper();
         } else {
@@ -316,24 +315,38 @@ public class Main {
         }
 
         showPlatforms();
-        do {
-            platformId = Integer.parseInt(Console.readLine("Ingrese el ID de la nueva plataforma : "));
+        String platformIdN = "";
+        platformIdN = Console.readLine("Ingrese el ID de la nueva plataforma : ");
+
+        if (platformIdN.isEmpty()) {
+            platform = videoGame.getPlatform();
+            platformId = platform.getPlatformId();
+        } else {
+            platformId = Integer.parseInt(platformIdN);
             platform = store.searchPlatform(platformId);
-            if (platform == null) {
-                Console.writeLine("La plataforma es invalida/no existe");
-            }
-        } while (platform == null);
+            videoGame.setPlatform(platform);
+        }
 
         showGenders();
-        do {
-            genderId = Integer.parseInt(Console.readLine("Ingrese el Genero que desas cambiar"));
-            gender = store.searchGender(genderId);
-            if (gender == null) {
-                Console.writeLine("El genero no existe");
-            }
-        } while (gender == null);
+        String genderIdN = "";
+        genderIdN = Console.readLine("Ingrese el Genero que desas cambiar");
 
-        activate = Boolean.parseBoolean(Console.readLine("¿El videojuego está activo? (true/false) : "));
+        if (genderIdN.isEmpty()) {
+            gender = videoGame.getGender();
+            genderId = gender.getGenderId();
+        } else {
+            genderId = Integer.parseInt(genderIdN);
+            gender = store.searchGender(genderId);
+            videoGame.setGender(gender);
+        }
+        String activateN = "";
+        activateN = Console.readLine("¿El videojuego está activo? (true/false) : ");
+        if (activateN.isEmpty()) {
+            activate = videoGame.getActivate();
+        } else {
+            activate = Boolean.parseBoolean(activateN);
+            videoGame.setActivate(activate);
+        }
         String stockN = "";
         stockN = Console.readLine("Ingrese el nuevo stock : ");
         if (videoGame instanceof PhysicalGame physical) {
@@ -346,6 +359,11 @@ public class Main {
         }
 
         condition = Console.readLine("Ingrese la nueva condición (NEW o USED) : ");
+        if (activate) {
+
+        } else {
+
+        }
         store.modifyPhysicalVideoGame(id, title, developer, releaseYear, basePrice,
                 platform, gender, activate, stock, condition);
     }
@@ -362,6 +380,7 @@ public class Main {
         boolean activate = false;
         float downloadSize = 0;
         int availableLicenses = 0;
+
         VideoGame videoGame = store.searchVideoGame(id);
         title = Console.readLine("Ingrese el nuevo título : ");
         if (title.isEmpty()) {
@@ -394,24 +413,37 @@ public class Main {
             videoGame.setBasePrice(basePrice);
         }
         showPlatforms();
-        do {
-            platformId = Integer.parseInt(Console.readLine("Ingrese el id de la plataforma : "));
+        String platformIdN = "";
+        platformIdN = Console.readLine("Ingrese el ID de la nueva plataforma : ");
+        if (platformIdN.isEmpty()) {
+            platform = videoGame.getPlatform();
+            platformId = platform.getPlatformId();
+        } else {
+            platformId = Integer.parseInt(platformIdN);
             platform = store.searchPlatform(platformId);
-            if (platform == null) {
-                Console.writeLine("La plataforma seleccionada no existe");
-            }
-        } while (platform == null);
+            videoGame.setPlatform(platform);
+        }
 
         showGenders();
-        do {
-            genderId = Integer.parseInt(Console.readLine("Ingrese el id del género : "));
+        String genderIdN = "";
+        genderIdN = Console.readLine("Ingrese el id del género : ");
+        if (genderIdN.isEmpty()) {
+            gender = videoGame.getGender();
+            genderId = gender.getGenderId();
+        } else {
+            genderId = Integer.parseInt(genderIdN);
             gender = store.searchGender(genderId);
-            if (gender == null) {
-                Console.writeLine("El genero seleccionado no es valido");
-            }
-        } while (gender == null);
+            videoGame.setGender(gender);
+        }
 
-        activate = Boolean.parseBoolean(Console.readLine("¿El videojuego está activo? (true/false) : "));
+        String activateN = "";
+        activateN = Console.readLine("¿El videojuego está activo? (true/false) : ");
+        if (activateN.isEmpty()) {
+            activate = videoGame.getActivate();
+        } else {
+            activate = Boolean.parseBoolean(activateN);
+            videoGame.setActivate(activate);
+        }
         String downloadSizeN = "";
         downloadSizeN = Console.readLine("Ingrese el nuevo tamaño de descarga : ");
         if (videoGame instanceof DigitalGame digital) {
@@ -460,7 +492,7 @@ public class Main {
     private static void searchEmployee() {
         int id = 0;
         Employee employee;
-
+        showEmployees();
         do {
             id = Integer.parseInt(Console.readLine("ingrese el id del empleado que desea buscar"));
             employee = store.searchEmployee(id); // guardar para poder mostrar el resultado
@@ -477,10 +509,11 @@ public class Main {
     private static void modifyEmployee() {
         int id = 0;
         String name = "";
-        Employee employee = store.searchEmployee(id);
         showEmployees();
         id = Integer.parseInt(Console.readLine("ingrese el id del empleado que desea modificar"));
+        Employee employee = store.searchEmployee(id);
         name = Console.readLine("Ingrese el nuevo nombre");
+
         if (name.isEmpty()) {
             name = employee.getName();
         } else {
@@ -609,9 +642,10 @@ public class Main {
         String name = "";
         String phoneNumber = "";
         String email = "";
-        Customer customer = store.searchCustomer(id);
+
         showCustomers();
         id = Integer.parseInt(Console.readLine("ingrese el id del cliente que desea modificar"));
+        Customer customer = store.searchCustomer(id);
         name = Console.readLine("Ingrese el nuevo nombre");
         if (name.isEmpty()) {
             name = customer.getName();
@@ -758,24 +792,25 @@ public class Main {
         int id = 0;
         String name = "";
         float surchargePercentage = 0;
-        Platform platform = store.searchPlatform(id);
+
         showPlatforms();
         id = Integer.parseInt(Console.readLine("ingrese el id de la plataforma que desea modificar"));
+        Platform platform = store.searchPlatform(id);
         name = Console.readLine("Ingrese el nuevo nombre");
         if (name.isEmpty()) {
-            name=platform.getName();
+            name = platform.getName();
         } else {
             platform.setName(name);
         }
-        String surchargePercentageN="";
+        String surchargePercentageN = "";
         surchargePercentageN = Console.readLine("Ingrese el nuevo porcentaje");
         if (surchargePercentageN.isEmpty()) {
-            surchargePercentage=platform.getSurchargePercentage();
+            surchargePercentage = platform.getSurchargePercentage();
         } else {
-            surchargePercentage=Float.parseFloat(surchargePercentageN);
+            surchargePercentage = Float.parseFloat(surchargePercentageN);
             platform.setSurchargePercentage(surchargePercentage);
         }
-        
+
         store.modifyPlatform(id, name, surchargePercentage);
     }
 
